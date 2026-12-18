@@ -1,0 +1,44 @@
+<section class="card">
+  <div class="head">
+    <label for="prompt">Prompt</label>
+  </div>
+
+  <textarea
+    id="prompt"
+    rows="7"
+    placeholder="Type or paste text to count its tokens…"
+    [value]="tokenizer.text()"
+    (input)="onInput($event)"
+    (keydown.control.enter)="count()"
+  ></textarea>
+
+  <div class="buttons">
+    <button
+      type="button"
+      class="primary"
+      (click)="count()"
+      [disabled]="!tokenizer.text().trim() || tokenizer.loading()"
+    >
+      {{ tokenizer.loading() ? 'Counting…' : 'Count' }}
+    </button>
+    <button
+      type="button"
+      (click)="clear()"
+      [disabled]="!tokenizer.text() && !tokenizer.result()"
+    >
+      Clear
+    </button>
+    <span class="shortcut">or press Ctrl + Enter</span>
+  </div>
+
+  <div class="examples">
+    <span class="label">Try:</span>
+    @for (example of examples; track example) {
+      <button type="button" class="chip" (click)="useExample(example)">{{ example }}</button>
+    }
+  </div>
+
+  @if (tokenizer.error(); as error) {
+    <p class="error" role="alert">{{ error }}</p>
+  }
+</section>

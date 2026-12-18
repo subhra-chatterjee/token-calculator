@@ -1,0 +1,27 @@
+<section class="card">
+  <div class="head">
+    <h2>Tokens</h2>
+    @if (hoveredToken(); as token) {
+      <span class="hint">#{{ hovered()! + 1 }} · id {{ token.id }} · “{{ token.text }}”</span>
+    } @else {
+      <span class="hint">Hover a token to see its id</span>
+    }
+  </div>
+
+  @if (tokenizer.tokens().length) {
+    <div class="tokens">
+      @for (token of tokenizer.tokens(); track $index) {
+        <span
+          class="token"
+          [class]="colorClass($index)"
+          [attr.title]="'id ' + token.id"
+          (mouseenter)="hovered.set($index)"
+          (mouseleave)="hovered.set(null)"
+          >{{ display(token.text) }}</span
+        >
+      }
+    </div>
+  } @else {
+    <p class="empty">Press Count to see the tokens here.</p>
+  }
+</section>

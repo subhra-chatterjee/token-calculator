@@ -1,0 +1,18 @@
+<section class="stats">
+  <div class="stat primary">
+    <span class="value">{{ tokens() | number }}</span>
+    <span class="label">Tokens</span>
+  </div>
+  <div class="stat">
+    <span class="value">{{ characters() | number }}</span>
+    <span class="label">Characters</span>
+  </div>
+  <div class="stat">
+    <span class="value">{{ words() | number }}</span>
+    <span class="label">Words</span>
+  </div>
+  <div class="stat">
+    <span class="value">{{ charsPerToken() | number: '1.0-2' }}</span>
+    <span class="label">Chars / token</span>
+  </div>
+</section>

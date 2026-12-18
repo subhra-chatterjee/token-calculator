@@ -1,0 +1,31 @@
+<section class="card">
+  <div class="head">
+    <h2>Token IDs</h2>
+    <div class="buttons">
+      <button type="button" (click)="decode()" [disabled]="!tokenizer.ids().length">Decode</button>
+      <button type="button" (click)="copy()" [disabled]="!tokenizer.ids().length">
+        {{ copied() ? 'Copied!' : 'Copy' }}
+      </button>
+    </div>
+  </div>
+
+  @if (tokenizer.ids().length) {
+    <pre class="ids">{{ idsText() }}</pre>
+  } @else {
+    <p class="empty">Token ids will appear here.</p>
+  }
+
+  @if (decoded() !== null) {
+    <div class="decoded">
+      <span class="label">Decoded back from ids</span>
+      <pre>{{ decoded() }}</pre>
+      @if (decoded() === tokenizer.text()) {
+        <span class="ok">✓ Matches the prompt</span>
+      }
+    </div>
+  }
+
+  @if (decodeError(); as error) {
+    <p class="error" role="alert">{{ error }}</p>
+  }
+</section>
