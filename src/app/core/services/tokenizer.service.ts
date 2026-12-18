@@ -4,8 +4,10 @@ import { Observable, map } from 'rxjs';
 
 import { DecodeApiResponse, TokenizeApiResponse, TokenizeResponse } from '../models/tokenize.model';
 
-/** Base URL of the MyConsoleApp Web API. */
-export const TOKENIZER_API_URL = 'http://localhost:5000/api/tokenizer';
+import { environment } from '../../../environments/environment';
+
+/** Base URL of the MyConsoleApp Web API (set per build in src/environments). */
+export const TOKENIZER_API_URL = environment.apiUrl;
 
 /**
  * Talks to the MyConsoleApp tokenizer API and holds the current result as signals,
@@ -79,7 +81,7 @@ export class TokenizerService {
 
   describe(err: HttpErrorResponse): string {
     if (err.status === 0) {
-      return 'Cannot reach the tokenizer API. Is MyConsoleApp running on http://localhost:5000?';
+      return `Cannot reach the tokenizer API at ${TOKENIZER_API_URL}.`;
     }
     return err.error?.error ?? `Request failed (${err.status}).`;
   }
