@@ -31,7 +31,7 @@
             "server": "src/main.server.ts",
             "outputMode": "server",
             "security": {
-              "allowedHosts": ["*.run.app", "localhost"]
+              "allowedHosts": ["tokencal.cloud.run", "*.run.app", "localhost"]
             },
             "ssr": {
               "entry": "src/server.ts"
