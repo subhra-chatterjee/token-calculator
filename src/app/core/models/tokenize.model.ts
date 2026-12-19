@@ -12,6 +12,9 @@ export interface TokenizeResponse {
   words: number;
 }
 
+/** Expected length of the model's reply, chosen by the user. */
+export type ReplyLength = 'short' | 'medium' | 'long' | 'custom';
+
 /** Raw shape returned by POST /api/tokenizer/tokenize (MyConsoleApp). */
 export interface TokenizeApiResponse {
   tokens: string[];

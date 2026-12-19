@@ -27,6 +27,12 @@
   letter-spacing: 0.04em;
 }
 
+.note {
+  margin: 0.6rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
 .primary .value {
   color: var(--accent);
 }

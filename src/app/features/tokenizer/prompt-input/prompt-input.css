@@ -27,6 +27,39 @@ textarea:focus {
   outline-offset: -1px;
 }
 
+.reply {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.reply select,
+.reply input {
+  font: inherit;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: inherit;
+}
+
+.reply input {
+  width: 6.5rem;
+}
+
+.reply select:focus,
+.reply input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.unit {
+  color: var(--muted);
+}
+
 .buttons {
   display: flex;
   align-items: center;

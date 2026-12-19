@@ -12,6 +12,30 @@
     (keydown.control.enter)="count()"
   ></textarea>
 
+  <div class="reply">
+    <label for="reply-length">Expected reply length</label>
+    <select id="reply-length" (change)="onReplyLength($event)">
+      @for (option of replyLengths; track option.value) {
+        <option [value]="option.value" [selected]="option.value === tokenizer.replyLength()">
+          {{ option.label }}
+        </option>
+      }
+    </select>
+    @if (tokenizer.replyLength() === 'custom') {
+      <input
+        type="number"
+        min="0"
+        [max]="maxWords"
+        step="1"
+        aria-label="Expected reply length in words"
+        [value]="tokenizer.customWords()"
+        (input)="onCustomWords($event)"
+        (blur)="syncCustomWords($event)"
+      />
+      <span class="unit">words</span>
+    }
+  </div>
+
   <div class="buttons">
     <button
       type="button"

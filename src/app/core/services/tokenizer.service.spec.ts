@@ -46,4 +46,20 @@ describe('TokenizerService', () => {
     expect(service.text()).toBe('');
     expect(service.result()).toBeNull();
   });
+
+  it('estimates output tokens from the reply length', () => {
+    expect(service.outputTokens()).toBe(300);
+    service.replyLength.set('short');
+    expect(service.outputTokens()).toBe(50);
+
+    service.replyLength.set('custom');
+    service.setCustomWords(200);
+    expect(service.outputTokens()).toBe(260);
+    service.setCustomWords(NaN);
+    expect(service.outputTokens()).toBe(0);
+    service.setCustomWords(-5);
+    expect(service.customWords()).toBe(0);
+    service.setCustomWords(999_999_999);
+    expect(service.customWords()).toBe(100_000);
+  });
 });

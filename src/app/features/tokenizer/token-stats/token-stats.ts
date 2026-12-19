@@ -13,6 +13,14 @@ export class TokenStats {
   private readonly tokenizer = inject(TokenizerService);
 
   protected readonly tokens = computed(() => this.tokenizer.result()?.count ?? 0);
+  /** Output and total are estimates, shown only once a prompt has been counted. */
+  protected readonly outputTokens = computed(() =>
+    this.tokenizer.result() ? this.tokenizer.outputTokens() : null,
+  );
+  protected readonly totalTokens = computed(() => {
+    const output = this.outputTokens();
+    return output === null ? null : this.tokens() + output;
+  });
   protected readonly characters = computed(() => this.tokenizer.result()?.characters ?? 0);
   protected readonly words = computed(() => this.tokenizer.result()?.words ?? 0);
   protected readonly charsPerToken = computed(() =>

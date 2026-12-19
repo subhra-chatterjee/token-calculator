@@ -1,7 +1,15 @@
 <section class="stats">
   <div class="stat primary">
     <span class="value">{{ tokens() | number }}</span>
-    <span class="label">Tokens</span>
+    <span class="label">Input tokens</span>
+  </div>
+  <div class="stat">
+    <span class="value">{{ outputTokens() === null ? '–' : '~' + (outputTokens() | number) }}</span>
+    <span class="label">Output (est.)</span>
+  </div>
+  <div class="stat">
+    <span class="value">{{ totalTokens() === null ? '–' : '~' + (totalTokens() | number) }}</span>
+    <span class="label">Total (est.)</span>
   </div>
   <div class="stat">
     <span class="value">{{ characters() | number }}</span>
@@ -16,3 +24,7 @@
     <span class="label">Chars / token</span>
   </div>
 </section>
+<p class="note">
+  Input is counted with the GPT-4o tokenizer. Output is an estimate based on the reply length you
+  choose; the real reply may be shorter or longer.
+</p>
